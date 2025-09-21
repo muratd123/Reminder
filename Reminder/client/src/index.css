@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(240, 10%, 97%);
+  --foreground: hsl(240, 10%, 9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(240, 10%, 9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(240, 10%, 9%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(240, 5%, 96%);
+  --secondary-foreground: hsl(240, 6%, 10%);
+  --muted: hsl(240, 5%, 96%);
+  --muted-foreground: hsl(240, 4%, 46%);
+  --accent: hsl(240, 5%, 96%);
+  --accent-foreground: hsl(240, 6%, 10%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 6%, 90%);
+  --input: hsl(240, 6%, 90%);
+  --ring: hsl(262, 83%, 58%);
+  --radius: 8px;
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  
+  /* Priority colors */
+  --priority-high: hsl(0, 84%, 60%);
+  --priority-medium: hsl(45, 93%, 47%);
+  --priority-low: hsl(142, 71%, 45%);
+  
+  /* Category gradients */
+  --gradient-mint: linear-gradient(135deg, hsl(262, 83%, 58%) 0%, hsl(245, 58%, 51%) 100%);
+  --gradient-launch: linear-gradient(135deg, hsl(159, 64%, 52%) 0%, hsl(150, 100%, 40%) 100%);
+  --gradient-airdrop: linear-gradient(135deg, hsl(45, 93%, 47%) 0%, hsl(38, 92%, 50%) 100%);
+  --gradient-governance: linear-gradient(135deg, hsl(330, 81%, 60%) 0%, hsl(346, 77%, 49%) 100%);
+  --gradient-staking: linear-gradient(135deg, hsl(203, 89%, 53%) 0%, hsl(188, 78%, 41%) 100%);
+  --gradient-presale: linear-gradient(135deg, hsl(271, 81%, 56%) 0%, hsl(262, 83%, 58%) 100%);
+}
+
+.dark {
+  --background: hsl(240, 15%, 6%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --popover: hsl(240, 10%, 9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(240, 4%, 16%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 63%, 51%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 4%, 16%);
+  --input: hsl(240, 4%, 16%);
+  --ring: hsl(262, 83%, 58%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .progress-ring {
+    transition: stroke-dasharray 0.5s ease;
+  }
+  
+  .countdown-celebration {
+    animation: pulse 1s infinite;
+  }
+  
+  .priority-high {
+    background: linear-gradient(135deg, var(--priority-high) 0%, hsl(0, 74%, 50%) 100%);
+  }
+  
+  .priority-medium {
+    background: linear-gradient(135deg, var(--priority-medium) 0%, hsl(38, 92%, 50%) 100%);
+  }
+  
+  .priority-low {
+    background: linear-gradient(135deg, var(--priority-low) 0%, hsl(122, 71%, 55%) 100%);
+  }
+  
+  .floating-action-btn {
+    box-shadow: 0 4px 20px hsla(262, 83%, 58%, 0.3);
+  }
+  
+  .gradient-mint {
+    background: var(--gradient-mint);
+  }
+  
+  .gradient-launch {
+    background: var(--gradient-launch);
+  }
+  
+  .gradient-airdrop {
+    background: var(--gradient-airdrop);
+  }
+  
+  .gradient-governance {
+    background: var(--gradient-governance);
+  }
+  
+  .gradient-staking {
+    background: var(--gradient-staking);
+  }
+  
+  .gradient-presale {
+    background: var(--gradient-presale);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
